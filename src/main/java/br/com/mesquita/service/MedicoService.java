@@ -16,8 +16,8 @@ import io.micrometer.common.util.StringUtils;
 @Service
 public class MedicoService {
 
-	private final MedicoRepository medicoRepository;
-	private final PasswordEncoder passwordEncoder;
+	protected final MedicoRepository medicoRepository;
+	protected final PasswordEncoder passwordEncoder;
 
 	public MedicoService(MedicoRepository medicoRepository, PasswordEncoder passwordEncoder) {
 		this.medicoRepository = medicoRepository;
