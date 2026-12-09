@@ -30,18 +30,11 @@ public class MedicoController {
 	}
 	
 	@GetMapping("/listar")
-	String listarMedicos(Model model) {
-		List<Medico> listaMedico = medicoService.buscaPorStatus(true);
-		model.addAttribute("listaM", listaMedico);
-		model.addAttribute("medico", new Medico());
-		return "medico/listar";
-	}
-	
-	@GetMapping("/listarPaginado")
-    public String listar(@PageableDefault(size = 1, page = 0) Pageable pagina, Model model) {
+    public String listar(@PageableDefault(size = 10, page = 0) Pageable pagina, Model model) {
         Page<Medico> paginaMedicos = medicoService.listarPagina(pagina);
         model.addAttribute("paginaMedicos", paginaMedicos);
-        return "medico/listarPaginado"; 
+        model.addAttribute("valor", 5);
+        return "medico/listar"; 
     }
 	
 	@GetMapping("/listar/demitidos")
@@ -53,7 +46,6 @@ public class MedicoController {
 	}
 	
 	@GetMapping("/cadastro")
-	
 	String cadastrarMedicos(Model model) {
 		model.addAttribute("medico", new Medico());
 		return "medico/cadastro";
