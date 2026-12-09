@@ -23,7 +23,7 @@
 				<th>Cpf</th>
 				<th>Ações</th>
 			</tr>
-			<tr th:each="medicos : ${listaM}">
+			<tr th:each="medicos : ${paginaMedicos.content}">
 				<td th:text="${medicos.nome}"></td>
 				<td th:text="${medicos.especialidade}"></td>
 				<td th:text="${medicos.DataAdmissaoFormatada}"></td>
@@ -34,8 +34,39 @@
 			</tr>
 		</table>
 	</div>
-
+		
 	<a th:href="@{/medico/cadastro}" class="btn-salvar ">+ Novo Médico</a>
+	
+	<!-- Links de Navegação -->
+	<div class="paginacao-container" th:if="${paginaMedicos.totalPages > 0}">
+	    
+	    <div class="paginacao-botoes">
+	        <!-- Botão Anterior -->
+	        <a class="btn-paginacao"
+	           th:if="${paginaMedicos.hasPrevious()}" 
+	           th:href="@{/medico/listar(page=${paginaMedicos.number - 1}, size=${paginaMedicos.size})}">
+	           &laquo; Anterior
+	        </a>
+
+	        <!-- Números das Páginas -->
+	        <span th:each="i : ${#numbers.sequence(0, paginaMedicos.totalPages - 1)}"
+				  th:if="${T(java.lang.Math).abs(i - paginaMedicos.number) <= 2}">
+	            <a id="${'pag'' + i}"
+				   class="btn-paginacao"
+	               th:href="@{/medico/listar(page=${i}, size=${paginaMedicos.size})}" 
+	               th:text="${i + 1}" 
+	               th:classappend="${i == paginaMedicos.number ? 'ativo ' : ''}">1
+			   	</a>
+	        </span>
+
+	        <!-- Botão Próxima -->
+	        <a class="btn-paginacao"
+	           th:if="${paginaMedicos.hasNext()}" 
+	           th:href="@{/medico/listar(page=${paginaMedicos.number + 1}, size=${paginaMedicos.size})}">
+	           Próxima &raquo;
+	        </a>
+	    </div>
+	</div>
 	
 	<footer th:replace="~{fragments/util :: rodape}"></footer>
 	
